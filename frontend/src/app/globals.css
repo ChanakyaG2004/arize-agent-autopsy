@@ -1,0 +1,136 @@
+body {
+  margin: 0;
+  color: #172033;
+  background: #f8fafc;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+a { color: #1d4ed8; }
+.comparison-page { max-width: 82rem; }
+.comparison-section { margin-top: 2.5rem; border-top: 1px solid #cbd5e1; padding-top: 1rem; }
+.comparison-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+.comparison-form label, .benchmark-select { display: block; min-width: 0; font-weight: bold; }
+.comparison-form select, .benchmark-select select { display: block; width: 100%; padding: 0.75rem; font: inherit; border: 1px solid #64748b; border-radius: 0.25rem; background: white; }
+.comparison-form button { grid-column: 1 / -1; }
+.secondary-button { width: auto; background: white; color: #172033; }
+.comparison-fine-print, small { font-size: 0.85rem; color: #475569; }
+.comparison-flags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+.comparison-flags > div { border: 1px solid #94a3b8; border-radius: 0.4rem; background: white; padding: 1rem; }
+.comparison-flags span, small { display: block; }
+.comparison-caution { border-left: 4px solid #b45309; background: #fffbeb; padding: 0.75rem 1rem; }
+.table-scroll { overflow-x: auto; margin: 1.5rem 0; }
+.comparison-page table { width: 100%; border-collapse: collapse; background: white; font-size: 0.9rem; }
+.comparison-page caption { text-align: left; font-size: 1rem; font-weight: bold; margin-bottom: 0.5rem; }
+.comparison-page th, .comparison-page td { text-align: left; padding: 0.8rem; border: 1px solid #cbd5e1; vertical-align: top; }
+.comparison-page thead, .comparison-page tbody th { background: #f1f5f9; }
+.comparison-page details { margin: 1rem 0; }
+.comparison-page code { overflow-wrap: anywhere; }
+.comparison-evidence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.comparison-evidence { min-width: 0; border: 1px solid #94a3b8; border-radius: 0.4rem; padding: 1rem; }
+.benchmark-select { margin-top: 1rem; }
+.verdict-pill { display: inline-block; border-radius: 0.3rem; padding: 0.1rem 0.4rem; background: #e2e8f0; white-space: nowrap; }
+.verdict-passed { color: #166534; background: #dcfce7; }
+.verdict-failed { color: #991b1b; background: #fee2e2; }
+.comparison-page td pre { max-width: 32rem; }
+@media (max-width: 700px) {
+  .comparison-form, .comparison-flags, .comparison-evidence-grid { grid-template-columns: 1fr; }
+  .comparison-page { padding: 0 1rem; }
+}
+
+main {
+  max-width: 52rem;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.experiment-section {
+  margin-top: 2.5rem;
+  border-top: 1px solid #cbd5e1;
+  padding-top: 1rem;
+}
+
+.form-fields {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border: 1px solid #94a3b8;
+  border-radius: 0.5rem;
+}
+
+input:not([type="checkbox"]), button {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #64748b;
+  border-radius: 0.25rem;
+  font: inherit;
+}
+
+button {
+  background: #172033;
+  color: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+input:focus-visible, button:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.scenario-fields {
+  margin: 0;
+  border: 0;
+  padding: 0.5rem 0;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.message {
+  padding: 1rem;
+  border: 1px solid currentColor;
+  border-radius: 0.25rem;
+}
+
+.error { color: #991b1b; background: #fef2f2; }
+.success { color: #166534; background: #f0fdf4; }
+
+.saved-experiments { padding-left: 0; list-style: none; }
+.saved-experiments li { padding: 1rem; margin: 1rem 0; border: 1px solid #cbd5e1; border-radius: 0.5rem; }
+.saved-experiments p { margin: 0.5rem 0; }
+.saved-experiments code { overflow-wrap: anywhere; }
+
+.run-panel { margin-top: 1rem; }
+summary { cursor: pointer; font-weight: bold; }
+.run-panel button, .run-panel select { margin: 0.5rem 0; }
+.run-panel select { display: block; width: 100%; padding: 0.75rem; font: inherit; }
+.run-result { margin-top: 1.5rem; border-top: 2px solid #94a3b8; padding-top: 0.5rem; }
+pre { background: #e2e8f0; padding: 1rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; }
+select:focus-visible, summary:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+
+.evaluation-result { margin: 1rem 0; padding: 1rem; border: 1px solid #64748b; border-left-width: 4px; border-radius: 0.25rem; }
+.evaluation-result h4 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+.evaluation-passed { border-color: #166534; background: #f0fdf4; }
+.evaluation-failed { border-color: #991b1b; background: #fef2f2; }
+.evaluation-not_evaluable { border-color: #92400e; background: #fffbeb; }
+.evaluation-not_applicable { border-color: #64748b; background: #f8fafc; }
+.evaluation-checks div { margin: 0.6rem 0; }
+.evaluation-checks dd { margin-left: 1rem; }
+.fault-message { color: #92400e; background: #fffbeb; }
+
+.job-status { margin: 1rem 0; padding: 1rem; border: 1px solid #64748b; border-left: 4px solid #2563eb; border-radius: 0.25rem; background: white; }
+.job-status code { overflow-wrap: anywhere; }
+.benchmark-queue { margin: 1.5rem 0; max-width: 40rem; }
